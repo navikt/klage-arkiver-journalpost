@@ -15,7 +15,6 @@ class TokenUtilTest {
             dokarkivTarget = "dokarkiv",
             klageFileApiTarget = "klage-file-api",
             klageDittnavApiTarget = "klage-dittnav-api",
-            pdlTarget = "pdl",
             klageLookupTarget = "klage-lookup",
         )
 
@@ -28,7 +27,6 @@ class TokenUtilTest {
         assertThat(tokenUtil.getAppAccessTokenWithDokarkivScope()).isEqualTo("token-for-dokarkiv")
         assertThat(tokenUtil.getAppAccessTokenWithKlageFileApiScope()).isEqualTo("token-for-klage-file-api")
         assertThat(tokenUtil.getAppAccessTokenWithKlageDittnavApiScope()).isEqualTo("token-for-klage-dittnav-api")
-        assertThat(tokenUtil.getAppAccessTokenWithPdlScope()).isEqualTo("token-for-pdl")
         assertThat(tokenUtil.getAppAccessTokenWithKlageLookupScope()).isEqualTo("token-for-klage-lookup")
     }
 }

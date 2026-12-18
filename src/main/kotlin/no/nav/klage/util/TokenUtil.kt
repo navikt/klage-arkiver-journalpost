@@ -13,8 +13,6 @@ class TokenUtil(
     private val klageFileApiTarget: String,
     @Value($$"api://${NAIS_CLUSTER_NAME}.${NAIS_NAMESPACE}.${KLAGE_DITTNAV_API_APP_NAME}/.default")
     private val klageDittnavApiTarget: String,
-    @Value($$"api://${PDL_SCOPE}/.default")
-    private val pdlTarget: String,
     @Value($$"api://${NAIS_CLUSTER_NAME}.${NAIS_NAMESPACE}.${KLAGE_LOOKUP_APP_NAME}/.default")
     private val klageLookupTarget: String,
 ) {
@@ -23,8 +21,6 @@ class TokenUtil(
     fun getAppAccessTokenWithKlageFileApiScope(): String = texasClient.machineToMachineToken(target = klageFileApiTarget)
 
     fun getAppAccessTokenWithKlageDittnavApiScope(): String = texasClient.machineToMachineToken(target = klageDittnavApiTarget)
-
-    fun getAppAccessTokenWithPdlScope(): String = texasClient.machineToMachineToken(target = pdlTarget)
 
     fun getAppAccessTokenWithKlageLookupScope(): String = texasClient.machineToMachineToken(target = klageLookupTarget)
 }

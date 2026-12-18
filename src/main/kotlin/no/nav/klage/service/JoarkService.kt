@@ -5,8 +5,6 @@ import no.nav.klage.clients.FileClient
 import no.nav.klage.clients.JoarkClient
 import no.nav.klage.clients.PDFGeneratorClient
 import no.nav.klage.clients.klagelookup.KlageLookupClient
-import no.nav.klage.clients.pdl.PdlClient
-import no.nav.klage.clients.pdl.PdlPerson
 import no.nav.klage.domain.AvsenderMottaker
 import no.nav.klage.domain.Bruker
 import no.nav.klage.domain.FagsaksSystem
@@ -34,7 +32,6 @@ import java.util.Base64
 @Service
 class JoarkService(
     private val joarkClient: JoarkClient,
-    private val pdlClient: PdlClient,
     private val pdfGenerator: PDFGeneratorClient,
     private val fileClient: FileClient,
     private val klageLookupClient: KlageLookupClient,
@@ -266,18 +263,11 @@ class JoarkService(
         innsendingsytelse: Innsendingsytelse?,
         ettersendelseToKA: Boolean,
     ): String? {
-        val adressebeskyttelse =
-            pdlClient
-                .getPersonAdresseBeskyttelse(fnr = identifikasjonsnummer)
-                .data
-                ?.hentPerson
-                ?.adressebeskyttelse
+        val person = klageLookupClient.getPerson(fnr = identifikasjonsnummer)
+        val strengtFortrolig = person.strengtFortrolig
+        val strengtFortroligUtland = person.strengtFortroligUtland
 
-        if (adressebeskyttelse?.any {
-                it.gradering == PdlPerson.Adressebeskyttelse.GraderingType.STRENGT_FORTROLIG ||
-                    it.gradering == PdlPerson.Adressebeskyttelse.GraderingType.STRENGT_FORTROLIG_UTLAND
-            } == true
-        ) {
+        if (strengtFortrolig || strengtFortroligUtland) {
             return null
         }
 
