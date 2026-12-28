@@ -8,9 +8,9 @@ val logstashVersion = "9.0"
 val verapdfVersion = "1.30.4"
 val mockkVersion = "1.14.13"
 val springMockkVersion = "5.0.1"
-val klageAuthVersion = "0.4.0"
-val simpleSlackPosterVersion = "1.0.0"
-val kodeverkVersion = "3.4.2"
+val klageAuthVersion = "1.0.5"
+val simpleSlackPosterVersion = "2.0.2"
+val kodeverkVersion = "4.0.7"
 
 plugins {
     val kotlinVersion = "2.5.0"
@@ -30,10 +30,10 @@ repositories {
 
 dependencies {
     constraints {
-        implementation("org.xerial.snappy:snappy-java:1.1.10.12") {
+        implementation("org.xerial.snappy:snappy-java:1.1.10.13") {
             because("CVE-2026-93451, CVE-2026-108106")
         }
-        implementation("at.yawk.lz4:lz4-java:1.16.0") {
+        implementation("at.yawk.lz4:lz4-java:1.17.0") {
             because("CVE-2026-106451")
         }
     }
